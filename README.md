@@ -6,10 +6,11 @@ This project is a personal portfolio website with a contact form that allows vis
 
 ## Architecture
 
-The diagram below shows how the different AWS services connect to handle website traffic and contact form submissions.
+## Architecture
 
-![AWS Serverless Website Architecture](docs/architecture.webp)
+The diagram below shows how the AWS services connect to handle website traffic and contact form submissions.
 
+![AWS Serverless Website Architecture](docs/architecture.png)
 ## How It Works
 
 1. Visitors open the website through CloudFront.
@@ -43,11 +44,8 @@ The diagram below shows how the different AWS services connect to handle website
 - Email notification functionality.
 - Infrastructure planned using Terraform.
 
-## Testing
 
-I have added automated tests to check how the backend handles different situations, including valid submissions, missing information, invalid email addresses, and email service failures.
 
-**Current result: 6 tests passing.**
 
 ## Security
 

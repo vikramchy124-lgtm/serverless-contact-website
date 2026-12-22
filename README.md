@@ -6,8 +6,6 @@ This project is a personal portfolio website with a contact form that allows vis
 
 ## Architecture
 
-## Architecture
-
 The diagram below shows how the AWS services connect to handle website traffic and contact form submissions.
 
 ![AWS Serverless Website Architecture](docs/architecture.png)

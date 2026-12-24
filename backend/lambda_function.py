@@ -30,8 +30,10 @@ def response(status_code, message):
 
 
 def lambda_handler(event, context):
-
     try:
+        if not isinstance(event, dict):
+            return response(400, "Invalid request.")
+
         body = event.get("body")
 
         if isinstance(body, str):
@@ -41,9 +43,19 @@ def lambda_handler(event, context):
         else:
             return response(400, "Invalid request body.")
 
-        name = data.get("name", "").strip()
-        email = data.get("email", "").strip()
-        message = data.get("message", "").strip()
+        if not isinstance(data, dict):
+            return response(400, "Invalid request body.")
+
+        name = data.get("name")
+        email = data.get("email")
+        message = data.get("message")
+
+        if not all(isinstance(value, str) for value in [name, email, message]):
+            return response(400, "All fields must be text.")
+
+        name = name.strip()
+        email = email.strip()
+        message = message.strip()
 
         # Validate input
         if not name or not email or not message:

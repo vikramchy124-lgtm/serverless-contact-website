@@ -18,3 +18,8 @@ crash.log
 
 # Generated packages
 *.zip
+
+# Terraform variable files containing personal configuration
+*.tfvars
+*.tfvars.json
+!*.tfvars.example

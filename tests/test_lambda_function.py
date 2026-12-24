@@ -99,3 +99,54 @@ def test_input_too_long(lambda_module):
     result = lambda_module.lambda_handler(event, None)
 
     assert result["statusCode"] == 400
+
+@pytest.mark.parametrize("field,value", [
+    ("name", 123),
+    ("email", None),
+    ("message", ["Hello"])
+])
+def test_invalid_field_types(lambda_module, field, value):
+    data = {
+        "name": "John",
+        "email": "john@example.com",
+        "message": "Hello!"
+    }
+    data[field] = value
+
+    result = lambda_module.lambda_handler(make_event(data), None)
+
+    assert result["statusCode"] == 400
+
+
+def test_non_object_json_body(lambda_module):
+    event = {"body": json.dumps(["invalid", "data"])}
+
+    result = lambda_module.lambda_handler(event, None)
+
+    assert result["statusCode"] == 400
+
+
+@pytest.mark.parametrize("field,value", [
+    ("name", 123),
+    ("email", None),
+    ("message", ["Hello"])
+])
+def test_invalid_field_types(lambda_module, field, value):
+    data = {
+        "name": "John",
+        "email": "john@example.com",
+        "message": "Hello!"
+    }
+    data[field] = value
+
+    result = lambda_module.lambda_handler(make_event(data), None)
+
+    assert result["statusCode"] == 400
+
+
+def test_non_object_json_body(lambda_module):
+    event = {"body": json.dumps(["invalid", "data"])}
+
+    result = lambda_module.lambda_handler(event, None)
+
+    assert result["statusCode"] == 400
